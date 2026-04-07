@@ -1,0 +1,1863 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/content_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+    tools:showIn="@layout/app_bar_main">
+
+
+
+    <!--container below map-->
+    <RelativeLayout
+        android:id="@+id/IDontainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:visibility="invisible">
+
+    </RelativeLayout>
+
+    <!--LinearLayout-->
+    <RelativeLayout
+        android:id="@+id/IDmapContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!--Main Screen-->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:visibility="visible">
+
+
+            <fragment
+                android:id="@+id/map1"
+                android:name="com.google.android.gms.maps.SupportMapFragment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentTop="true">
+
+            </fragment>
+
+
+            <LinearLayout
+                android:id="@+id/firstLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:weightSum="1">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/ID_SeachLocation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="8dp"
+                    android:layout_weight="0.4"
+                    app:cardBackgroundColor="#89ffffff"
+                    app:cardCornerRadius="5dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="false"
+                        android:orientation="horizontal"
+                        android:paddingLeft="15dp">
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:clickable="false"
+                            android:src="@drawable/ic_search" />
+
+                        <HorizontalScrollView
+                            android:id="@+id/ID_LocationNameScrollView"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_weight="0"
+                            android:clickable="true"
+                            android:paddingLeft="20dp"
+                            android:paddingRight="20dp"
+                            android:scrollbarSize="2dp">
+
+                            <TextView
+                                android:id="@+id/ID_Req_et_SearchLocation"
+                                android:layout_width="wrap_content"
+                                android:layout_height="45dp"
+                                android:layout_gravity="center|left"
+                                android:clickable="false"
+                                android:gravity="center|left"
+                                android:hint="PICK UP LOCATION"
+                                android:minWidth="300dp"
+                                android:textSize="13dp" />
+
+                        </HorizontalScrollView>
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/main_drop"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="8dp"
+                    android:layout_weight="0.4"
+                    app:cardBackgroundColor="#89ffffff"
+                    app:cardCornerRadius="5dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="false"
+                        android:orientation="horizontal"
+                        android:paddingLeft="15dp">
+
+                        <ImageButton
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_marginRight="-5dp"
+                            android:layout_weight="0"
+                            android:background="#00ffffff"
+                            android:padding="8dp"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/wheretogo" />
+
+                        <HorizontalScrollView
+                            android:id="@+id/ID_LocationNameScrollView1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_weight="0"
+                            android:clickable="true"
+                            android:paddingLeft="20dp"
+                            android:paddingRight="20dp"
+                            android:scrollbarSize="2dp">
+
+                            <TextView
+                                android:id="@+id/ID_Req_et_SearchLocation1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="45dp"
+                                android:layout_gravity="center|left"
+                                android:clickable="false"
+                                android:gravity="center|left"
+                                android:hint="DROP OFF LOCATION"
+                                android:minWidth="300dp"
+                                android:textSize="13dp" />
+
+                        </HorizontalScrollView>
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+
+                <LinearLayout
+                    android:id="@+id/refresh_current"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.2"
+                    android:orientation="horizontal">
+
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/ID_My_Locaton_Map"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_below="@+id/ID_SeachLocation"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginTop="10dp"
+                        android:alpha="0.7"
+                        app:cardBackgroundColor="#f2f2f2"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="1dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:layout_margin="5dp"
+                            android:src="@drawable/ic_my_location" />
+                    </androidx.cardview.widget.CardView>
+
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/ID_Refresh_Map"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_below="@+id/ID_SeachLocation"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginLeft="120dp"
+                        android:layout_marginTop="10dp"
+                        android:alpha="0.7"
+                        app:cardBackgroundColor="#8b8b8b"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="1dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center"
+                            android:layout_margin="1dp"
+                            android:src="@drawable/ic_refresh" />
+                    </androidx.cardview.widget.CardView>
+
+
+                </LinearLayout>
+
+
+
+
+
+
+
+            </LinearLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginBottom="127dp"
+                android:clickable="false">
+
+                <!--ic_user_pin-->
+                <ImageView
+                    android:id="@+id/ID_Manual_Icon_field"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/ic_user_pin_main"
+                    android:clickable="false"
+                    android:visibility="invisible" />
+
+                <ImageView
+                    android:id="@+id/ID_Manual_Icon_Cross"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/ID_Manual_Icon_field"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginTop="-15dp"
+                    android:background="@drawable/ic_target"
+                    android:clickable="false"
+                    android:visibility="invisible" />
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+
+        <LinearLayout
+            android:id="@+id/home_pick"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@android:drawable/dialog_holo_light_frame"
+            android:visibility="gone">
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/request_bids"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center|top"
+                    android:gravity="right"
+                    android:text="Home Pick Up/Drop Off"
+                    android:textSize="18dp" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginRight="0dp"
+                android:orientation="horizontal">
+
+                <RadioGroup
+                    android:id="@+id/category"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/pick"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ems="8"
+                        android:layoutDirection="rtl"
+                        android:text="Pick "
+                        android:textAlignment="center" />
+
+                    <RadioButton
+                        android:id="@+id/drops"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="50dp"
+                        android:layout_weight="1"
+                        android:ems="8"
+                        android:layoutDirection="rtl"
+                        android:text="Drop"
+                        android:textAlignment="center" />
+
+                    <RadioButton
+                        android:id="@+id/both"
+                        android:visibility="gone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="50dp"
+                        android:layout_weight="1"
+                        android:ems="8"
+                        android:layoutDirection="rtl"
+                        android:text="Both"
+                        android:textAlignment="center" />
+
+                </RadioGroup>
+
+
+            </LinearLayout>
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginBottom="40dp"
+                >
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:divider="?android:dividerHorizontal"
+                android:orientation="vertical"
+                android:showDividers="middle">
+
+
+
+
+
+                <LinearLayout
+                    android:id="@+id/PICK"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:weightSum="6">
+
+
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/pick_card"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="#89ffffff"
+                        app:cardCornerRadius="5dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clickable="false"
+                            android:orientation="horizontal"
+                            android:paddingLeft="15dp">
+
+                            <ImageButton
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_marginRight="-5dp"
+                                android:layout_weight="0"
+                                android:background="#00ffffff"
+                                android:padding="8dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/wheretogo" />
+
+                            <HorizontalScrollView
+                                android:id="@+id/ID_LocationNameScrollView111"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="0"
+                                android:clickable="true"
+                                android:paddingLeft="20dp"
+                                android:paddingRight="20dp"
+                                android:scrollbarSize="2dp">
+
+                                <TextView
+                                    android:id="@+id/ID_Req_et_SearchLocation111"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="45dp"
+                                    android:layout_gravity="center|left"
+                                    android:clickable="false"
+                                    android:gravity="center|left"
+                                    android:hint="PICK LOCATION"
+                                    android:minWidth="300dp"
+                                    android:textSize="13dp" />
+
+                            </HorizontalScrollView>
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/pick_setting"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_margin="8dp"
+                        app:cardBackgroundColor="#89ffffff">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="false"
+                            android:orientation="horizontal"
+                            android:paddingLeft="15dp">
+
+
+                            <TextView
+                                android:id="@+id/main_pick"
+                                android:layout_width="wrap_content"
+                                android:layout_height="45dp"
+                                android:layout_gravity="center|left"
+                                android:clickable="false"
+                                android:gravity="center|left"
+                                android:minWidth="300dp"
+                                android:textSize="13dp" />
+
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/pick_drop_card"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="#89ffffff"
+                        app:cardCornerRadius="5dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clickable="false"
+                            android:orientation="horizontal"
+                            android:paddingLeft="15dp">
+
+                            <ImageButton
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_marginRight="-5dp"
+                                android:layout_weight="0"
+                                android:background="#00ffffff"
+                                android:padding="8dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/wheretogo" />
+
+                            <HorizontalScrollView
+                                android:id="@+id/ID_LocationNameScrollView111_drop"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="0"
+                                android:clickable="true"
+                                android:paddingLeft="20dp"
+                                android:paddingRight="20dp"
+                                android:scrollbarSize="2dp">
+
+                                <TextView
+                                    android:id="@+id/ID_Req_et_SearchLocation111_drop"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="45dp"
+                                    android:layout_gravity="center|left"
+                                    android:clickable="false"
+                                    android:gravity="center|left"
+                                    android:hint="PICK LOCATION"
+                                    android:minWidth="300dp"
+                                    android:textSize="13dp" />
+
+                            </HorizontalScrollView>
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/pick_setting_drop"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:layout_margin="8dp"
+                        app:cardBackgroundColor="#89ffffff">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="false"
+                            android:orientation="horizontal"
+                            android:paddingLeft="15dp">
+
+
+                            <TextView
+                                android:id="@+id/main_pick_drop"
+                                android:layout_width="wrap_content"
+                                android:layout_height="45dp"
+                                android:layout_gravity="center|left"
+                                android:clickable="false"
+                                android:gravity="center|left"
+                                android:minWidth="300dp"
+                                android:textSize="13dp" />
+
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+                    <LinearLayout
+                        android:id="@+id/pick_date"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <com.vehiclest.grse.dsgn.CustomLayoutTabMenu
+
+                            android:id="@+id/btn_date1"
+                            android:layout_width="match_parent"
+                            android:layout_height="30dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:saveEnabled="false">
+
+                            <ImageView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:src="@drawable/ic_date" />
+
+
+                            <TextView
+                                android:id="@+id/in_date1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:clickable="false"
+                                android:cursorVisible="false"
+                                android:gravity="center"
+                                android:hint="DATE"
+                                android:textSize="15dp"
+                                android:textStyle="bold" />
+
+
+                        </com.vehiclest.grse.dsgn.CustomLayoutTabMenu>
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/pick_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <com.vehiclest.grse.dsgn.CustomLayoutTabMenu
+
+                            android:id="@+id/btn_time"
+                            android:layout_width="match_parent"
+                            android:layout_height="30dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:saveEnabled="false">
+
+                            <ImageView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:src="@drawable/ic_time" />
+
+
+                            <TextView
+                                android:id="@+id/in_time"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:clickable="false"
+                                android:cursorVisible="false"
+                                android:gravity="center"
+                                android:hint="PICK TIME"
+                                android:textSize="15dp"
+                                android:textStyle="bold" />
+
+
+                        </com.vehiclest.grse.dsgn.CustomLayoutTabMenu>
+
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/pick_time_drop"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <com.vehiclest.grse.dsgn.CustomLayoutTabMenu
+
+                            android:id="@+id/btn_time_drop"
+                            android:layout_width="match_parent"
+                            android:layout_height="30dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:saveEnabled="false">
+
+                            <ImageView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:src="@drawable/ic_time" />
+
+
+                            <TextView
+                                android:id="@+id/in_time_drop"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:clickable="false"
+                                android:cursorVisible="false"
+                                android:gravity="center"
+                                android:hint="PICK TIME"
+                                android:textSize="15dp"
+                                android:textStyle="bold" />
+
+
+                        </com.vehiclest.grse.dsgn.CustomLayoutTabMenu>
+
+
+                    </LinearLayout>
+
+                    <com.vehiclest.grse.dsgn.CustomButton
+                        android:id="@+id/ID_Req_Bt_Submit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="10dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_weight="1"
+                        android:background="?colorPrimary"
+                        android:ems="15"
+                        android:text="UPDATE CAB"
+                        android:textColor="#FFFFFF" />
+
+                    <com.vehiclest.grse.dsgn.CustomButton
+                        android:id="@+id/cancel_pick"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="10dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_weight="1"
+                        android:background="?colorPrimary"
+                        android:ems="15"
+                        android:text="CANCEL CAB"
+                        android:textColor="#FFFFFF" />
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/DROP"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:weightSum="6">
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/drop_card"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="#89ffffff"
+                        app:cardCornerRadius="5dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clickable="false"
+                            android:orientation="horizontal"
+                            android:paddingLeft="15dp">
+
+                            <ImageButton
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_marginRight="-5dp"
+                                android:layout_weight="0"
+                                android:background="#00ffffff"
+                                android:padding="8dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/wheretogo" />
+
+                            <HorizontalScrollView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="0"
+                                android:clickable="true"
+                                android:paddingLeft="20dp"
+                                android:paddingRight="20dp"
+                                android:scrollbarSize="2dp">
+
+                                <TextView
+                                    android:id="@+id/ID_Req_et_SearchLocation2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="45dp"
+                                    android:layout_gravity="center|left"
+                                    android:clickable="false"
+                                    android:gravity="center|left"
+                                    android:hint="DROP LOCATION"
+                                    android:minWidth="300dp"
+                                    android:textSize="13dp" />
+
+                            </HorizontalScrollView>
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/new_drop"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="#89ffffff">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="false"
+                            android:orientation="horizontal"
+                            android:paddingLeft="15dp">
+
+
+                            <TextView
+                                android:id="@+id/main_drops"
+                                android:layout_width="wrap_content"
+                                android:layout_height="45dp"
+                                android:layout_gravity="center|left"
+                                android:clickable="false"
+                                android:gravity="center|left"
+                                android:minWidth="300dp"
+                                android:textSize="13dp" />
+
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/drop_card_pick"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="#89ffffff"
+                        app:cardCornerRadius="5dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clickable="false"
+                            android:orientation="horizontal"
+                            android:paddingLeft="15dp">
+
+                            <ImageButton
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_marginRight="-5dp"
+                                android:layout_weight="0"
+                                android:background="#00ffffff"
+                                android:padding="8dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/wheretogo" />
+
+                            <HorizontalScrollView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="0"
+                                android:clickable="true"
+                                android:paddingLeft="20dp"
+                                android:paddingRight="20dp"
+                                android:scrollbarSize="2dp">
+
+                                <TextView
+                                    android:id="@+id/ID_Req_et_SearchLocation22"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="45dp"
+                                    android:layout_gravity="center|left"
+                                    android:clickable="false"
+                                    android:gravity="center|left"
+                                    android:hint="DROP LOCATION"
+                                    android:minWidth="300dp"
+                                    android:textSize="13dp" />
+
+                            </HorizontalScrollView>
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/new_drop_pick"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="#89ffffff">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="false"
+                            android:orientation="horizontal"
+                            android:paddingLeft="15dp">
+
+
+                            <TextView
+                                android:id="@+id/main_drops_pick"
+                                android:layout_width="wrap_content"
+                                android:layout_height="45dp"
+                                android:layout_gravity="center|left"
+                                android:clickable="false"
+                                android:gravity="center|left"
+                                android:minWidth="300dp"
+                                android:textSize="13dp" />
+
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <LinearLayout
+                        android:id="@+id/drop_date"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <com.vehiclest.grse.dsgn.CustomLayoutTabMenu
+
+                            android:id="@+id/btn_date11"
+                            android:layout_width="match_parent"
+                            android:layout_height="30dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:saveEnabled="false">
+
+                            <ImageView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:src="@drawable/ic_date" />
+
+
+                            <TextView
+                                android:id="@+id/in_date11"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:clickable="false"
+                                android:cursorVisible="false"
+                                android:gravity="center"
+                                android:hint="DATE"
+                                android:textSize="15dp"
+                                android:textStyle="bold" />
+
+
+                        </com.vehiclest.grse.dsgn.CustomLayoutTabMenu>
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/drop_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <com.vehiclest.grse.dsgn.CustomLayoutTabMenu
+
+                            android:id="@+id/btn_time1"
+                            android:layout_width="match_parent"
+                            android:layout_height="30dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:saveEnabled="false">
+
+                            <ImageView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:src="@drawable/ic_time" />
+
+
+                            <TextView
+                                android:id="@+id/in_time1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:clickable="false"
+                                android:cursorVisible="false"
+                                android:gravity="center"
+                                android:hint="DROP TIME"
+                                android:textSize="15dp"
+                                android:textStyle="bold" />
+
+
+                        </com.vehiclest.grse.dsgn.CustomLayoutTabMenu>
+
+
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/drop_time_pick"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <com.vehiclest.grse.dsgn.CustomLayoutTabMenu
+
+                            android:id="@+id/btn_time1_pick"
+                            android:layout_width="match_parent"
+                            android:layout_height="30dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:saveEnabled="false">
+
+                            <ImageView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:src="@drawable/ic_time" />
+
+
+                            <TextView
+                                android:id="@+id/in_time1_pick"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:clickable="false"
+                                android:cursorVisible="false"
+                                android:gravity="center"
+                                android:hint="DROP TIME"
+                                android:textSize="15dp"
+                                android:textStyle="bold" />
+
+
+                        </com.vehiclest.grse.dsgn.CustomLayoutTabMenu>
+
+
+                    </LinearLayout>
+
+                    <com.vehiclest.grse.dsgn.CustomButton
+                        android:id="@+id/ID_Req_Bt_Submit1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="10dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_weight="1"
+                        android:background="?colorPrimary"
+                        android:ems="15"
+                        android:text="UPDATE CAB"
+                        android:textColor="#FFFFFF" />
+
+                    <com.vehiclest.grse.dsgn.CustomButton
+                        android:id="@+id/cancel_drop"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="10dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_weight="1"
+                        android:background="?colorPrimary"
+                        android:ems="15"
+                        android:text="CANCEL CAB"
+                        android:textColor="#FFFFFF" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/BOTH"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:weightSum="7">
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/both_pick"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="#89ffffff"
+                        app:cardCornerRadius="5dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clickable="false"
+                            android:orientation="horizontal"
+                            android:paddingLeft="15dp">
+
+                            <ImageButton
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_marginRight="-5dp"
+                                android:layout_weight="0"
+                                android:background="#00ffffff"
+                                android:padding="8dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/wheretogo" />
+
+                            <HorizontalScrollView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="0"
+                                android:clickable="true"
+                                android:paddingLeft="20dp"
+                                android:paddingRight="20dp"
+                                android:scrollbarSize="2dp">
+
+                                <TextView
+                                    android:id="@+id/ID_Req_et_SearchLocation3"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="45dp"
+                                    android:layout_gravity="center|left"
+                                    android:clickable="false"
+                                    android:gravity="center|left"
+                                    android:hint="PICK LOCATION"
+                                    android:minWidth="300dp"
+                                    android:textSize="13dp" />
+
+                            </HorizontalScrollView>
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/both_drop"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        app:cardBackgroundColor="#89ffffff"
+                        app:cardCornerRadius="5dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clickable="false"
+                            android:orientation="horizontal"
+                            android:paddingLeft="15dp">
+
+                            <ImageButton
+                                android:layout_width="50dp"
+                                android:layout_height="50dp"
+                                android:layout_marginRight="-5dp"
+                                android:layout_weight="0"
+                                android:background="#00ffffff"
+                                android:padding="8dp"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/wheretogo" />
+
+                            <HorizontalScrollView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="0"
+                                android:clickable="true"
+                                android:paddingLeft="20dp"
+                                android:paddingRight="20dp"
+                                android:scrollbarSize="2dp">
+
+                                <TextView
+                                    android:id="@+id/ID_Req_et_SearchLocation4"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="45dp"
+                                    android:layout_gravity="center|left"
+                                    android:clickable="false"
+                                    android:gravity="center|left"
+                                    android:hint="DROP LOCATION"
+                                    android:minWidth="300dp"
+                                    android:textSize="13dp" />
+
+                            </HorizontalScrollView>
+
+                        </LinearLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <LinearLayout
+                        android:id="@+id/both_date"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <com.vehiclest.grse.dsgn.CustomLayoutTabMenu
+
+                            android:id="@+id/btn_date3"
+                            android:layout_width="match_parent"
+                            android:layout_height="30dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:saveEnabled="false">
+
+                            <ImageView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:src="@drawable/ic_date" />
+
+
+                            <TextView
+                                android:id="@+id/in_date3"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:clickable="false"
+                                android:cursorVisible="false"
+                                android:gravity="center"
+                                android:hint="DATE"
+                                android:textSize="15dp"
+                                android:textStyle="bold" />
+
+
+                        </com.vehiclest.grse.dsgn.CustomLayoutTabMenu>
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/both_picktime"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <com.vehiclest.grse.dsgn.CustomLayoutTabMenu
+
+                            android:id="@+id/btn_time3"
+                            android:layout_width="match_parent"
+                            android:layout_height="30dp"
+                            android:layout_marginBottom="10dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:saveEnabled="false">
+
+                            <ImageView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:src="@drawable/ic_time" />
+
+
+                            <TextView
+                                android:id="@+id/in_time3"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:clickable="false"
+                                android:cursorVisible="false"
+                                android:gravity="center"
+                                android:hint="PICK TIME"
+                                android:textSize="15dp"
+                                android:textStyle="bold" />
+
+
+                        </com.vehiclest.grse.dsgn.CustomLayoutTabMenu>
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/both_droptime"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <com.vehiclest.grse.dsgn.CustomLayoutTabMenu
+
+                            android:id="@+id/btn_time4"
+                            android:layout_width="match_parent"
+                            android:layout_height="30dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="10dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal"
+                            android:saveEnabled="false">
+
+                            <ImageView
+
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:src="@drawable/ic_time" />
+
+
+                            <TextView
+                                android:id="@+id/in_time4"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="1"
+                                android:clickable="false"
+                                android:cursorVisible="false"
+                                android:gravity="center"
+                                android:hint="DROP TIME"
+                                android:textSize="15dp"
+                                android:textStyle="bold" />
+
+
+                        </com.vehiclest.grse.dsgn.CustomLayoutTabMenu>
+
+
+                    </LinearLayout>
+
+                    <com.vehiclest.grse.dsgn.CustomButton
+                        android:id="@+id/ID_Req_Bt_Submit3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="10dp"
+                        android:layout_weight="1"
+                        android:background="?colorPrimary"
+                        android:ems="15"
+                        android:text="UPDATE CAB"
+                        android:textColor="#FFFFFF" />
+
+                    <com.vehiclest.grse.dsgn.CustomButton
+                        android:id="@+id/cancel_both"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginBottom="10dp"
+                        android:layout_weight="1"
+                        android:background="?colorPrimary"
+                        android:ems="15"
+                        android:text="CANCEL CAB"
+                        android:textColor="#FFFFFF" />
+
+                </LinearLayout>
+
+
+
+
+
+
+
+            </LinearLayout>
+            </ScrollView>
+
+
+        </LinearLayout>
+
+
+
+        <LinearLayout
+            android:id="@+id/ID_RideButtonsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:orientation="horizontal">
+
+            <com.vehiclest.grse.dsgn.CustomButton
+
+                android:id="@+id/ID_RideNowBt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="5dp"
+                android:layout_weight="1"
+                android:background="?colorPrimary"
+                android:text="Official Trip"
+                android:textColor="@color/text_material_white"
+                android:visibility="gone" />
+
+            <com.vehiclest.grse.dsgn.CustomButton
+                android:id="@+id/ID_RideLaterBt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="5dp"
+                android:layout_weight="1"
+                android:background="?colorPrimary"
+                android:text="Scheduled Trip"
+                android:textColor="@color/text_material_white"
+                android:visibility="gone" />
+
+            <com.vehiclest.grse.dsgn.CustomButton
+                android:id="@+id/ID_RideHome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="5dp"
+                android:layout_weight="1"
+                android:background="?colorPrimary"
+                android:text="Home Pick"
+                android:textColor="@color/text_material_white"
+                android:visibility="gone" />
+
+            <com.vehiclest.grse.dsgn.CustomButton
+                android:id="@+id/Shift_extend"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="5dp"
+                android:layout_weight="1"
+                android:background="?colorPrimary"
+                android:text="Shift Extend"
+                android:textColor="@color/text_material_white"
+
+                android:visibility="gone" />
+
+
+        </LinearLayout>
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/one_two_ways"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="#e1ffffff"
+            app:cardCornerRadius="5dp"
+            app:contentPaddingLeft="20dp"
+            app:contentPaddingRight="20dp">
+
+            <LinearLayout
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RadioGroup
+                    android:id="@+id/radioGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/activity_horizontal_margin"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+                    <RadioButton
+                        android:id="@+id/radioButton1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="One Way"
+                        android:textSize="18sp" />
+
+                    <RadioButton
+                        android:id="@+id/radioButton2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Two Way"
+                        android:textSize="18sp" />
+
+
+                </RadioGroup>
+
+                <!--<LinearLayout-->
+                <!--android:orientation="vertical"-->
+                <!--android:padding="10dip"-->
+                <!--android:layout_width="fill_parent"-->
+                <!--android:layout_height="wrap_content">-->
+
+                <!--&lt;!&ndash; Text Label &ndash;&gt;-->
+                <!--<TextView-->
+                <!--android:layout_width="fill_parent"-->
+                <!--android:layout_height="wrap_content"-->
+                <!--android:layout_marginTop="10dip"-->
+                <!--android:text="Number of Seats:"-->
+                <!--android:textStyle="bold"-->
+                <!--android:textSize="18dp"-->
+                <!--android:layout_marginBottom="5dp"-->
+                <!--/>-->
+
+                <!--&lt;!&ndash; Spinner Element &ndash;&gt;-->
+                <!--<Spinner-->
+                <!--android:id="@+id/spinner"-->
+                <!--android:layout_width="fill_parent"-->
+                <!--android:layout_height="wrap_content"-->
+                <!--/>-->
+                <!--</LinearLayout>-->
+
+                <LinearLayout
+                    android:id="@+id/ID_req_Seat_Container"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.5"
+                        android:gravity="center"
+                        android:text="Seats"
+                        android:textColor="#383838"
+                        android:textSize="@dimen/text_size"
+                        android:textStyle="bold" />
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:paddingRight="5dp">
+
+                        <Spinner
+                            android:id="@+id/spinner"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:foregroundGravity="center"
+                            android:gravity="center" />
+
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+                <com.vehiclest.grse.dsgn.CustomButton
+                    android:id="@+id/book_ways"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginRight="5dp"
+                    android:layout_weight="1"
+                    android:background="?colorPrimary"
+                    android:text="Book"
+                    android:textColor="@color/text_material_white" />
+            </LinearLayout>
+
+
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/overnight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="#e1ffffff"
+            app:cardCornerRadius="5dp"
+            app:contentPaddingLeft="20dp"
+            app:contentPaddingRight="20dp">
+
+            <LinearLayout
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+
+                <LinearLayout
+
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.5"
+                        android:gravity="center"
+                        android:text="Pick Up"
+                        android:textColor="#383838"
+                        android:textSize="@dimen/text_size"
+                        android:textStyle="bold" />
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:paddingRight="5dp">
+
+                        <Spinner
+                            android:id="@+id/spinner1"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:foregroundGravity="center"
+                            android:gravity="center" />
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+                <!--<EditText-->
+                <!--android:id="@+id/ID_Edit_Email"-->
+                <!--android:layout_width="match_parent"-->
+                <!--android:layout_height="wrap_content"-->
+                <!--android:layout_marginTop="18dp"-->
+                <!--android:hint="Drop Off Location"-->
+                <!--android:inputType="textEmailAddress"-->
+                <!--android:paddingLeft="10dp"-->
+                <!--android:background="@drawable/r_spinner_item_bg"-->
+                <!--android:textSize="@dimen/text_size" />-->
+                <androidx.cardview.widget.CardView
+
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="8dp"
+                    app:cardBackgroundColor="#89ffffff"
+                    app:cardCornerRadius="5dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="false"
+                        android:orientation="horizontal"
+                        android:paddingLeft="15dp">
+
+                        <ImageButton
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_marginRight="-5dp"
+                            android:layout_weight="0"
+                            android:background="#00ffffff"
+                            android:padding="8dp"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/wheretogo" />
+
+                        <HorizontalScrollView
+                            android:id="@+id/ID_LocationNameScrollView11"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_weight="0"
+                            android:clickable="true"
+                            android:paddingLeft="20dp"
+                            android:paddingRight="20dp"
+                            android:scrollbarSize="2dp">
+
+                            <TextView
+                                android:id="@+id/ID_Req_et_SearchLocation11"
+                                android:layout_width="wrap_content"
+                                android:layout_height="45dp"
+                                android:layout_gravity="center|left"
+                                android:clickable="false"
+                                android:gravity="center|left"
+                                android:hint="DROP OFF LOCATION"
+                                android:minWidth="300dp"
+                                android:textSize="13dp" />
+
+                        </HorizontalScrollView>
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+                <LinearLayout
+
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.vehiclest.grse.CustomLayoutTabMenu
+
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal"
+                        android:saveEnabled="false">
+
+                        <ImageView
+                            android:id="@+id/btn_date"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_weight="1"
+                            android:src="@drawable/ic_date" />
+
+
+                        <TextView
+                            android:id="@+id/in_date"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_weight="1"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:gravity="center"
+                            android:hint="DATE"
+                            android:textSize="15dp"
+                            android:textStyle="bold" />
+
+
+                    </com.vehiclest.grse.CustomLayoutTabMenu>
+
+
+                </LinearLayout>
+
+                <LinearLayout
+
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1.5"
+                        android:gravity="center"
+                        android:text="Time"
+                        android:textColor="#383838"
+                        android:textSize="@dimen/text_size"
+                        android:textStyle="bold" />
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:paddingRight="5dp">
+
+                        <Spinner
+                            android:id="@+id/spinner2"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:foregroundGravity="center"
+                            android:gravity="center" />
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+                <com.vehiclest.grse.dsgn.CustomButton
+                    android:id="@+id/book_overnight"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginRight="5dp"
+                    android:layout_weight="1"
+                    android:background="?colorPrimary"
+                    android:text="Book"
+                    android:textColor="@color/text_material_white" />
+            </LinearLayout>
+
+
+        </androidx.cardview.widget.CardView>
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/ID_ridelater_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="#e1ffffff"
+            app:cardCornerRadius="5dp"
+            app:contentPaddingLeft="20dp"
+            app:contentPaddingRight="20dp">
+
+
+            */ride later/*
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <LinearLayout
+
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.vehiclest.grse.dsgn.CustomLayoutTabMenu
+                        android:id="@+id/ID_ridenow_DatePicker"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal"
+                        android:saveEnabled="false">
+
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_weight="0"
+                            android:src="@drawable/ic_date" />
+
+                        <TextView
+                            android:id="@+id/ID_ridenow_Date"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="DATE" />
+
+                    </com.vehiclest.grse.dsgn.CustomLayoutTabMenu>
+
+                    <com.vehiclest.grse.dsgn.CustomLayoutTabMenu
+                        android:id="@+id/ID_ridenow_timePicker"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <TextClock
+                            android:id="@+id/ID_req_rideNow_tc"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_weight="1"
+                            android:format12Hour="hh:mm a"
+                            android:gravity="center"
+                            android:textColor="#717171"
+                            android:visibility="visible" />
+
+                        <TextView
+                            android:id="@+id/ID_req_rideNow_TextTime"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="TIME"
+                            android:visibility="gone" />
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginRight="5dp"
+                            android:layout_weight="0"
+                            android:src="@drawable/ic_time" />
+
+                    </com.vehiclest.grse.dsgn.CustomLayoutTabMenu>
+
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/buttonOK"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="20dp"
+                    android:background="@color/colorPrimary"
+                    android:text="BOOK"
+                    android:textColor="#FFFFFF"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+
+        </androidx.cardview.widget.CardView>
+
+
+    </RelativeLayout>
+
+
+    <RelativeLayout
+        android:id="@+id/IDContainerOverMap"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:gravity="bottom"
+        android:visibility="gone">
+
+    </RelativeLayout>
+
+
+</RelativeLayout>

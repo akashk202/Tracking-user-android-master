@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">GRSE Corporate Cab</string>
+    <string name="title_activity_maps">Map</string>
+
+    <string name="Panic_Text_Exc">PANIC !</string>
+    <string name="send_now">Send Now</string>
+    <string name="CANCEL_TEXT">CANCEL</string>
+    <string name="formatted_place_data">
+        %1$s\n   %2$s\n
+    </string>
+
+    <string name="bid_waiting_msg_connecting">We are connecting to nearby vehicles...</string>
+    <string name="Rate_your_trip_Text">Your Trip Has Been Stopped..Please Rate Your Trip</string>
+    <string name="optional_comments">Optional Comment</string>
+    <string name="Submit_Text">Submit</string>
+
+
+</resources>

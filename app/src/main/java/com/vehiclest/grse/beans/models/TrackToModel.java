@@ -1,0 +1,36 @@
+package com.vehiclest.grse.beans.models;
+
+import java.io.Serializable;
+
+/**
+ * Created by user1 on 21-05-2018.
+ */
+
+public class TrackToModel implements Serializable{
+
+   private String placeName,latitude,longitude;
+
+    public String getPlaceName() {
+        return placeName;
+    }
+
+    public void setPlaceName(String placeName) {
+        this.placeName = placeName;
+    }
+
+    public String getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(String latitude) {
+        this.latitude = latitude;
+    }
+
+    public String getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(String longitude) {
+        this.longitude = longitude;
+    }
+}

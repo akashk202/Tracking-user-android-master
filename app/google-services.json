@@ -1,0 +1,42 @@
+{
+  "project_info": {
+    "project_number": "87600529441",
+    "firebase_url": "https://grse-e7c6b.firebaseio.com",
+    "project_id": "grse-e7c6b",
+    "storage_bucket": "grse-e7c6b.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:87600529441:android:535e8c028a8bd81d",
+        "android_client_info": {
+          "package_name": "com.vehiclest.grse"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "87600529441-0j0qrugkblnvlnoakljaorilq8muni27.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDevqvQz6TVsrxLPuAAI7uYktyl9EnpJ5I"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 1,
+          "other_platform_oauth_client": []
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

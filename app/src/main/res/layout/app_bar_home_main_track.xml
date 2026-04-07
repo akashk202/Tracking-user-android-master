@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="false"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/ID_tool_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?colorPrimary"
+        android:orientation="vertical">
+
+        <View
+            android:id="@+id/ID_status_bar"
+            android:layout_width="match_parent"
+            android:layout_height="25dp"
+            android:background="?colorPrimaryDark"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="?actionBarSize"
+            android:orientation="horizontal">
+
+            <RelativeLayout
+                android:layout_width="70dp"
+                android:layout_height="match_parent">
+
+                <ImageButton
+                    android:id="@+id/ID_nav_drawer"
+                    android:layout_width="50dp"
+                    android:layout_height="match_parent"
+                    android:background="#00ffffff"
+                    android:padding="10dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_nav_menu_icon" />
+
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/ID_title_tool_bar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="GRSE CAB"
+                android:textColor="@color/text_material_white"
+                android:textSize="18dp"
+                android:textStyle="normal" />
+
+            <RelativeLayout
+                android:layout_width="70dp"
+                android:layout_height="match_parent">
+
+                <ImageButton
+                    android:id="@+id/ID_panic_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#00ffffff"
+                    android:clickable="true"
+                    android:padding="15dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_panic_flat" />
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+    <!--        android:background="@drawable/bottom_nav_gradient"-->
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:id="@+id/ID_Main_Container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <include layout="@layout/activity_home_track_driver" />
+
+        </RelativeLayout>
+
+
+    </RelativeLayout>
+
+</LinearLayout>

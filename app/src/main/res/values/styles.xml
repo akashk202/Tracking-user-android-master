@@ -1,0 +1,28 @@
+<resources>
+
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+
+    <style name="ThemePanic" parent="AppTheme">
+        <item name="colorPrimary">@color/colorPanicPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPanicPrimaryDark</item>
+        <item name="colorAccent">@color/colorPanicAccent</item>
+    </style>
+
+    <style name="VSTButtonStyle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">50px</item>
+        <item name="android:background">@drawable/bg_button</item>
+        <item name="android:textColor">#222</item>
+
+        <item name="android:textAppearanceButton"> @style/Base.TextAppearance.AppCompat.Medium</item>
+
+        <item name="android:padding">8px</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+</resources>

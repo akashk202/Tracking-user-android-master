@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#bf2d2d2d"
+    android:clickable="true">
+
+    <LinearLayout
+        android:layout_width="300dp"
+        android:layout_height="200dp"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:background="@android:drawable/dialog_holo_light_frame"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="25dp"
+                android:layout_weight="5"
+                android:src="@drawable/confirm_icon" />
+
+            <TextView
+                android:id="@+id/ID_cus_confirm_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_weight="1"
+                android:gravity="center|left"
+                android:text="Confirmation Title"
+                android:textColor="#494949"
+                android:textSize="@dimen/text_size_bold"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/ID_cus_confirm_msg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:paddingLeft="15dp"
+            android:paddingRight="15dp"
+            android:text="Confirmation Message"
+            android:textColor="#015da4"
+            android:textSize="@dimen/text_size_bold"
+            android:textStyle="normal" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            android:paddingBottom="10dp"
+            android:paddingLeft="15dp"
+            android:paddingRight="15dp"
+            android:paddingTop="0dp">
+
+            <com.vehiclest.grse.CustomButton
+                android:id="@+id/ID_cus_confirm_yes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="20dp"
+                android:layout_weight="1"
+                android:background="?colorPrimary"
+                android:text="YES"
+                android:textSize="@dimen/text_size"
+                android:textColor="@color/text_material_white" />
+
+            <Button
+                android:visibility="gone"
+                android:id="@+id/ID_cus_Bids"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="0dp"
+                android:layout_weight="1"
+                android:background="@drawable/more_button_ripple"
+                android:gravity="center"
+                android:text="NO THANKS"
+                android:textColor="@color/text_material_white"
+                android:textSize="@dimen/text_size"
+                android:textStyle="normal" />
+
+            <Button
+                android:id="@+id/ID_cus_confirm_no"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_weight="1"
+                android:background="@drawable/cancel_button"
+                android:gravity="center"
+                android:text="NO"
+                android:textColor="@color/text_material_white"
+                android:textSize="@dimen/text_size"
+                android:textStyle="normal" />
+
+        </LinearLayout>
+
+
+
+    </LinearLayout>
+
+</RelativeLayout>

@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/ID_tool_bar"
+        android:orientation="vertical"
+        android:paddingBottom="1dp"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:paddingTop="2dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/drivver_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:layout_marginLeft="6dp"
+                android:layout_marginRight="6dp"
+                android:layout_marginTop="30dp"
+                app:cardBackgroundColor="#ffffff"
+                app:cardCornerRadius="2dp"
+                app:cardElevation="4dp"
+                app:contentPaddingLeft="20dp"
+                app:contentPaddingTop="0dp">
+
+                <LinearLayout
+                    android:id="@+id/ID_Addition_List_Option"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="100dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <ProgressBar
+                            android:id="@+id/ID_BidList_ProgressBar"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="70dp"
+                            android:progress="4"
+                            android:max="5"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom" />
+
+                        <RelativeLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="right"
+                            android:layout_marginRight="5dp">
+
+                            <ImageView
+                                android:id="@+id/ID_rating_star_bg"
+                                android:layout_width="40dp"
+                                android:layout_height="35dp"
+                                android:src="@drawable/rating_start_bg" />
+
+                            <TextView
+                                android:id="@+id/ID_BidList_ProgressText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerInParent="true"
+                                android:layout_gravity="center"
+                                android:layout_marginLeft="0dp"
+                                android:layout_marginTop="0dp"
+                                android:gravity="center"
+                                android:paddingTop="5dp"
+                                android:text="4.5"
+                                android:textColor="#000000"
+                                android:textSize="13dp" />
+                        </RelativeLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingTop="5dp">
+
+                        <TextView
+                            android:id="@+id/ID_BidList_DistanceText"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:layout_weight="1"
+                            android:gravity="left"
+                            android:paddingBottom="5dp"
+                            android:text="1 km away"
+                            android:textColor="#a31b1b" />
+
+
+                        <TextView
+                            android:id="@+id/ID_BidList_seats"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:layout_weight="1"
+                            android:gravity="right"
+                            android:paddingRight="15dp"
+                            android:text="Rs 600.0"
+                            android:textColor="#de5448"
+                            android:textSize="20dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingTop="5dp">
+
+                        <!--<TextView-->
+                            <!--android:id="@+id/ID_BidList_VehicleName"-->
+                            <!--android:layout_width="match_parent"-->
+                            <!--android:layout_height="wrap_content"-->
+                            <!--android:layout_weight="1"-->
+                            <!--android:gravity="left"-->
+                            <!--android:text="MARUTHI SUZUKI SWIFT"-->
+                            <!--android:textSize="13dp" />-->
+
+                        <TextView
+                            android:id="@+id/ID_BidList_VehicleNumber"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1.7"
+                            android:gravity="left"
+                            android:text="KL 12 M 4587"
+                            android:textSize="14dp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/ID_BidList_DriverName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-smallcaps"
+                            android:gravity="right"
+                            android:paddingRight="10dp"
+                            android:text="Jayakrishnan"
+                            android:textSize="18dp"
+                            android:textStyle="bold" />
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:orientation="horizontal"
+                        android:paddingTop="10dp">
+
+                        <!--<TextView-->
+                            <!--android:id="@+id/ID_BidList_VehicleNumber"-->
+                            <!--android:layout_width="match_parent"-->
+                            <!--android:layout_height="wrap_content"-->
+                            <!--android:layout_weight="1.7"-->
+                            <!--android:gravity="left"-->
+                            <!--android:text="KL 12 M 4587"-->
+                            <!--android:textSize="14dp"-->
+                            <!--android:textStyle="bold" />-->
+
+                        <!--<TextView-->
+                            <!--android:id="@+id/ID_BidList_VehicleSpec"-->
+                            <!--android:layout_width="match_parent"-->
+                            <!--android:layout_height="wrap_content"-->
+                            <!--android:layout_weight="1"-->
+                            <!--android:gravity="right"-->
+                            <!--android:paddingRight="10dp"-->
+                            <!--android:text="4 seater,A/C,Music,Wi-Fi"-->
+                            <!--android:textSize="14dp" />-->
+
+
+                    </LinearLayout>
+
+                    <!--<TextView-->
+                        <!--android:visibility="visible"-->
+                        <!--android:id="@+id/ID_BidList_TotalDistance"-->
+                        <!--android:layout_width="match_parent"-->
+                        <!--android:layout_height="wrap_content"-->
+                        <!--android:layout_marginBottom="15dp"-->
+                        <!--android:layout_marginTop="-5dp"-->
+                        <!--android:textColor="#003950"-->
+                        <!--android:gravity="center|right"-->
+                        <!--android:paddingRight="10dp"-->
+                        <!--android:text="Total Distance"-->
+                        <!--android:textStyle="normal" />-->
+
+                    <LinearLayout
+                        android:id="@+id/ID_OTP_Msg_Container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Use this OTP to start your trip :" />
+
+                        <TextView
+                            android:id="@+id/ID_OTP_Msg_Text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0"
+                            android:paddingLeft="5dp"
+                            android:text="123456"
+                            android:textColor="#a44200"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <!--<LinearLayout-->
+                        <!--android:id="@+id/ID_History_Sub_Option"-->
+                        <!--android:layout_width="match_parent"-->
+                        <!--android:layout_height="wrap_content"-->
+                        <!--android:layout_gravity="center"-->
+                        <!--android:layout_marginRight="10dp"-->
+                        <!--android:clickable="true"-->
+                        <!--android:orientation="horizontal"-->
+                        <!--android:paddingBottom="15dp">-->
+
+                        <!--<LinearLayout-->
+                            <!--android:layout_width="match_parent"-->
+                            <!--android:layout_height="match_parent"-->
+                            <!--android:layout_weight="1"-->
+                            <!--android:orientation="vertical">-->
+
+                            <!--<android.support.v7.widget.CardView-->
+                                <!--android:id="@+id/ID_BidList_Share"-->
+                                <!--android:layout_width="40dp"-->
+                                <!--android:layout_height="40dp"-->
+                                <!--android:layout_below="@+id/ID_SeachLocation"-->
+                                <!--android:layout_marginBottom="5dp"-->
+                                <!--android:layout_marginLeft="0dp"-->
+                                <!--android:layout_marginRight="0dp"-->
+                                <!--android:layout_marginTop="3dp"-->
+                                <!--android:layout_gravity="center"-->
+                                <!--android:alpha="0.7"-->
+                                <!--app:cardBackgroundColor="#e2e2e2"-->
+                                <!--app:cardCornerRadius="20dp"-->
+                                <!--app:cardElevation="1dp">-->
+
+                                <!--<ImageView-->
+                                    <!--android:layout_width="20dp"-->
+                                    <!--android:layout_height="20dp"-->
+                                    <!--android:layout_gravity="center"-->
+                                    <!--android:layout_margin="10dp"-->
+                                    <!--android:src="@drawable/ic_share" />-->
+
+                            <!--</android.support.v7.widget.CardView>-->
+
+                        <!--</LinearLayout>-->
+
+                        <!--<LinearLayout-->
+                            <!--android:layout_width="match_parent"-->
+                            <!--android:layout_height="match_parent"-->
+                            <!--android:layout_weight="1"-->
+                            <!--android:orientation="vertical">-->
+
+                            <!--<android.support.v7.widget.CardView-->
+                                <!--android:id="@+id/ID_BidList_Review"-->
+                                <!--android:layout_width="40dp"-->
+                                <!--android:layout_height="40dp"-->
+                                <!--android:layout_alignParentRight="true"-->
+                                <!--android:layout_below="@+id/ID_SeachLocation"-->
+                                <!--android:layout_gravity="center"-->
+                                <!--android:layout_marginBottom="5dp"-->
+                                <!--android:layout_marginRight="2dp"-->
+                                <!--android:layout_marginTop="3dp"-->
+                                <!--android:alpha="0.7"-->
+                                <!--app:cardBackgroundColor="#e2e2e2"-->
+                                <!--app:cardCornerRadius="20dp"-->
+                                <!--app:cardElevation="1dp">-->
+
+                                <!--<ImageView-->
+                                    <!--android:layout_width="20dp"-->
+                                    <!--android:layout_height="20dp"-->
+                                    <!--android:layout_gravity="center"-->
+                                    <!--android:layout_margin="10dp"-->
+                                    <!--android:src="@drawable/ic_review_opt" />-->
+
+                            <!--</android.support.v7.widget.CardView>-->
+                        <!--</LinearLayout>-->
+
+                        <!--<LinearLayout-->
+                            <!--android:layout_width="match_parent"-->
+                            <!--android:layout_height="match_parent"-->
+                            <!--android:layout_weight="1"-->
+                            <!--android:orientation="vertical">-->
+
+                            <!--<android.support.v7.widget.CardView-->
+                                <!--android:id="@+id/ID_BidList_Call"-->
+                                <!--android:layout_width="40dp"-->
+                                <!--android:layout_height="40dp"-->
+                                <!--android:layout_alignParentRight="true"-->
+                                <!--android:layout_below="@+id/ID_SeachLocation"-->
+                                <!--android:layout_gravity="center"-->
+                                <!--android:layout_marginBottom="5dp"-->
+                                <!--android:layout_marginRight="0dp"-->
+                                <!--android:layout_marginTop="3dp"-->
+                                <!--android:alpha="0.7"-->
+                                <!--app:cardBackgroundColor="#e2e2e2"-->
+                                <!--app:cardCornerRadius="20dp"-->
+                                <!--app:cardElevation="1dp">-->
+
+                                <!--<ImageView-->
+                                    <!--android:layout_width="20dp"-->
+                                    <!--android:layout_height="20dp"-->
+                                    <!--android:layout_gravity="center"-->
+                                    <!--android:layout_margin="10dp"-->
+                                    <!--android:src="@drawable/ic_emergency_call" />-->
+
+                            <!--</android.support.v7.widget.CardView>-->
+                        <!--</LinearLayout>-->
+
+                        <!--<LinearLayout-->
+                            <!--android:layout_width="match_parent"-->
+                            <!--android:layout_height="match_parent"-->
+                            <!--android:layout_weight="1"-->
+                            <!--android:orientation="vertical">-->
+
+                            <!--<android.support.v7.widget.CardView-->
+                                <!--android:id="@+id/ID_BidList_Track"-->
+                                <!--android:layout_width="40dp"-->
+                                <!--android:layout_height="40dp"-->
+                                <!--android:layout_alignParentRight="true"-->
+                                <!--android:layout_below="@+id/ID_SeachLocation"-->
+                                <!--android:layout_gravity="center"-->
+                                <!--android:layout_marginBottom="5dp"-->
+                                <!--android:layout_marginRight="0dp"-->
+                                <!--android:layout_marginTop="3dp"-->
+                                <!--android:alpha="0.7"-->
+                                <!--app:cardBackgroundColor="#e2e2e2"-->
+                                <!--app:cardCornerRadius="20dp"-->
+                                <!--app:cardElevation="1dp">-->
+
+                                <!--<ImageView-->
+                                    <!--android:layout_width="20dp"-->
+                                    <!--android:layout_height="20dp"-->
+                                    <!--android:layout_gravity="center"-->
+                                    <!--android:layout_margin="10dp"-->
+                                    <!--android:src="@drawable/ic_tracktrip2" />-->
+
+                            <!--</android.support.v7.widget.CardView>-->
+                        <!--</LinearLayout>-->
+
+
+                    <!--</LinearLayout>-->
+
+                    <LinearLayout
+                        android:id="@+id/ID_History_Sub_book_Container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:clickable="true"
+                        android:orientation="horizontal"
+                        android:paddingBottom="10dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:orientation="horizontal">
+
+                            <com.vehiclest.grse.dsgn.CustomButton
+
+                                android:id="@+id/ID_Bid_Book"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_gravity="center"
+                                android:layout_marginRight="25dp"
+                                android:layout_weight="1"
+                                android:background="?colorPrimary"
+                                android:ems="1"
+                                android:text="Book"
+                                android:textColor="@color/text_material_white" />
+
+                            <Button
+                                android:id="@+id/ID_Bid_Select_Vehicle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="30dp"
+                                android:layout_gravity="center"
+                                android:layout_marginLeft="0dp"
+                                android:layout_marginRight="20dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/more_button_ripple"
+                                android:ems="1"
+                                android:text="Call"
+                                android:textColor="@color/text_material_white" />
+
+                            <!--<Button-->
+                                <!--android:id="@+id/ID_Bid_Cancel"-->
+                                <!--android:layout_width="wrap_content"-->
+                                <!--android:layout_height="30dp"-->
+                                <!--android:layout_gravity="center"-->
+                                <!--android:layout_marginRight="20dp"-->
+                                <!--android:layout_weight="1"-->
+                                <!--android:background="@drawable/cancel_button"-->
+                                <!--android:ems="1"-->
+                                <!--android:text="Cancel"-->
+                                <!--android:textColor="@color/text_material_white" />-->
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/ID_Bid_Additional_charge_msg"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="right"
+                        android:paddingBottom="10dp"
+                        android:paddingRight="15dp"
+                        android:text="*Additional charges are applicable for extra kilometers"
+                        android:textColor="#df8f93"
+                        android:textSize="8dp"
+                        android:visibility="invisible" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:layout_marginLeft="30dp"
+                app:cardBackgroundColor="#ffffff"
+                app:cardCornerRadius="35dp"
+                app:cardElevation="5dp"
+                app:contentPadding="2dp">
+
+                <com.vehiclest.grse.dsgn.CircleImageView
+                    android:id="@+id/ID_BidList_Photo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/cab_img" />
+
+            </androidx.cardview.widget.CardView>
+
+
+        </RelativeLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
